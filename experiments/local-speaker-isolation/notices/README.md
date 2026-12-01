@@ -1,0 +1,6 @@
+- OpenLess and the integration/CLI sources in this package: see repository LICENSE (AGPL-3.0-only upstream package).
+- sherpa-onnx v2.0.3: Apache-2.0, https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.3
+- VoxLock: Apache-2.0, https://github.com/arbazsiddiqui/voxlock . See VoxLock.NOTICE for the REAL-TSE checkpoint attribution.
+- CAM++ Mandarin, 3D-Speaker: Apache-2.0 model card https://modelscope.cn/models/iic/speech_campplus_sv_zh-cn_16k-common . ONNX export from sherpa-onnx.
+- ONNX Runtime: MIT, https://github.com/microsoft/onnxruntime/blob/main/LICENSE .
+- Model files and test recordings are not redistributed in this source/CLI delivery. The build fetches pinned ONNX artifacts. The reference recordings used for smoke tests were the supplied sherpa-onnx release examples, not the user's.

@@ -4,6 +4,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SpeakerIsolationSettings } from './SpeakerIsolationSettings';
 import { CapsuleStylePreview } from '../../components/OpenLessCapsule';
 import { parseCapsuleStyle } from '../../lib/capsuleLayout';
 import { ShortcutRecorder } from '../../components/ShortcutRecorder';
@@ -694,6 +695,7 @@ export function RecordingInputSection({
               onToggle={(next) => savePrefs({ ...prefs, stableTranscriptionEnabled: next })}
             />
           </SettingRow>
+          {os === 'mac' && isTauriHost() && <SpeakerIsolationSettings stable={prefs.stableTranscriptionEnabled} />}
           {showDesktopHotkey && os === 'win' && (
             <>
               <SettingRow

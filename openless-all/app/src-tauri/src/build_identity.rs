@@ -1,6 +1,27 @@
 //! Installation namespaces are fixed in the binary, independent of launch environment.
+#[cfg(target_os = "macos")]
+mod mac_identity {
+    // Only the explicit local packaging script sets these build-time values.
+    pub const DIRECTORY: &str = match option_env!("OPENLESS_SPEAKER_LAB_DIRECTORY") {
+        Some(v) => v,
+        None => "OpenLess",
+    };
+    pub const BUNDLE_ID: &str = match option_env!("OPENLESS_SPEAKER_LAB_BUNDLE_ID") {
+        Some(v) => v,
+        None => "com.openless.app",
+    };
+    pub const SIWC_SERVICE: &str = match option_env!("OPENLESS_SPEAKER_LAB_CREDENTIAL_SERVICE") {
+        Some(v) => v,
+        None => "com.openless.app.siwc",
+    };
+}
+#[cfg(target_os = "macos")]
+pub(crate) use mac_identity::{BUNDLE_ID, DIRECTORY, SIWC_SERVICE};
+#[cfg(not(target_os = "macos"))]
 pub(crate) const DIRECTORY: &str = "OpenLess";
+#[cfg(not(target_os = "macos"))]
 pub(crate) const BUNDLE_ID: &str = "com.openless.app";
+#[cfg(not(target_os = "macos"))]
 pub(crate) const SIWC_SERVICE: &str = "com.openless.app.siwc";
 
 // Temporary product hold. Keep native window, shortcut and request gates aligned.

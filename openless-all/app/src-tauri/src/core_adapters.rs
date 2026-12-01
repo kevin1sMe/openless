@@ -3261,6 +3261,8 @@ struct TauriPendingAudioCapture {
 }
 
 struct TauriActiveRecording {
+    #[cfg(target_os = "macos")]
+    speaker_gate: Option<(crate::speaker_gate::GatePlan, Arc<crate::speaker_gate::BoundedPcm>, Arc<dyn CoreAudioConsumer>)>,
     reference_lease: Option<crate::dictation_references::RecordingLease>,
     recorder: Option<Recorder>,
     warm_capture: Option<WarmActiveCapture>,
@@ -3298,14 +3300,25 @@ impl PendingAudioCapture for TauriPendingAudioCapture {
         let cold_capture = staged.is_cold();
         let has_cold_capture_reservation = cold_capture_reservation.is_some();
         Box::pin(async move {
+            #[cfg(target_os = "macos")]
+            let gate_plan = match crate::speaker_gate::GatePlan::for_context(app.lock().clone(), &context) {
+                Ok(plan) => plan,
+                Err(error) => {
+                    let _ = staged.discard();
+                    drop(cold_capture_reservation);
+                    return Err(error);
+                }
+            };
+            #[cfg(target_os = "macos")]
+            let protected = gate_plan.is_some();
+            #[cfg(not(target_os = "macos"))]
+            let protected = false;
             let permanent_archive = matches!(
                 context.output_target,
                 openless_core::DictationOutputTarget::QuickNote
                     | openless_core::DictationOutputTarget::Undecided
             );
-            let archive_path = context
-                .recording
-                .archive_enabled
+            let archive_path = (context.recording.archive_enabled && !protected)
                 .then(|| {
                     if permanent_archive {
                         crate::persistence::quick_note_recording_path_for_session(
@@ -3374,8 +3387,14 @@ impl PendingAudioCapture for TauriPendingAudioCapture {
                     let _ = level_progress
                         .publish_level(started_at.elapsed().as_millis() as u64, level);
                 });
+                #[cfg(target_os = "macos")]
+                let speaker_gate = gate_plan.map(|plan| (plan, Arc::new(crate::speaker_gate::BoundedPcm::dictation()), Arc::clone(&consumer)));
+                #[cfg(target_os = "macos")]
+                let guarded = speaker_gate.as_ref().map(|(_, pcm, _)| pcm.clone() as Arc<dyn LegacyAudioConsumer>);
+                #[cfg(not(target_os = "macos"))]
+                let guarded: Option<Arc<dyn LegacyAudioConsumer>> = None;
                 let consumer: Arc<dyn LegacyAudioConsumer> =
-                    Arc::new(AudioConsumerBridge { inner: consumer });
+                    guarded.unwrap_or_else(|| Arc::new(AudioConsumerBridge { inner: consumer }));
                 let mute = recording_plan
                     .mute_during_recording
                     .then(crate::audio_mute::AudioMuteGuard::activate)
@@ -3512,6 +3531,8 @@ impl PendingAudioCapture for TauriPendingAudioCapture {
                     });
                 }
                 let recording = Box::new(TauriActiveRecording {
+                    #[cfg(target_os = "macos")]
+                    speaker_gate,
                     reference_lease,
                     recorder,
                     warm_capture,
@@ -3845,6 +3866,11 @@ impl RecordingArchive for TauriRecordingArchive {
 }
 
 impl ActiveRecording for TauriActiveRecording {
+    #[cfg(target_os = "macos")]
+    fn stop_failure_is_terminal(&self) -> bool {
+        self.speaker_gate.is_some()
+    }
+
     fn archive(&self) -> Option<Arc<dyn RecordingArchive>> {
         self.archive
             .as_ref()
@@ -3878,6 +3904,8 @@ impl ActiveRecording for TauriActiveRecording {
                     "Tauri recorder was already stopped",
                 ));
             }
+            #[cfg(target_os = "macos")]
+            let speaker_gate = self.speaker_gate.take();
             let stop_result = tauri::async_runtime::spawn_blocking(move || {
                 operation.mark(Event::Entered);
                 if let Some(recorder) = recorder {
@@ -3899,6 +3927,10 @@ impl ActiveRecording for TauriActiveRecording {
                     }
                 }
                 if let Some(references) = references { references.finish(); }
+                #[cfg(target_os = "macos")]
+                if let Some((plan, pcm, consumer)) = speaker_gate {
+                    plan.finish(pcm, consumer)?;
+                }
                 operation.record(Event::Returned, Outcome::Returned, Facts::default());
                 Ok(())
             })
@@ -4062,6 +4094,12 @@ impl AudioRecorder for TauriAudioRecorder {
         let backend = Arc::clone(&self.backend);
         let warm_hub = Arc::clone(&self.warm_hub);
         Box::pin(async move {
+            #[cfg(target_os = "macos")]
+            let gate_plan = crate::speaker_gate::GatePlan::for_context(app.lock().clone(), &context)?;
+            #[cfg(target_os = "macos")]
+            let protected = gate_plan.is_some();
+            #[cfg(not(target_os = "macos"))]
+            let protected = false;
             warm_hub.begin_cold_capture().map_err(map_recorder_error)?;
             #[cfg(not(mobile))]
             {
@@ -4084,9 +4122,7 @@ impl AudioRecorder for TauriAudioRecorder {
             );
             // Undecided Android captures use the permanent quick-note spool
             // until the terminal tap/gesture classifies the session.
-            let archive_path = context
-                .recording
-                .archive_enabled
+            let archive_path = (context.recording.archive_enabled && !protected)
                 .then(|| {
                     if permanent_archive {
                         crate::persistence::quick_note_recording_path_for_session(
@@ -4139,8 +4175,14 @@ impl AudioRecorder for TauriAudioRecorder {
                     let _ = level_progress
                         .publish_level(started_at.elapsed().as_millis() as u64, level);
                 });
+                #[cfg(target_os = "macos")]
+                let speaker_gate = gate_plan.map(|plan| (plan, Arc::new(crate::speaker_gate::BoundedPcm::dictation()), Arc::clone(&consumer)));
+                #[cfg(target_os = "macos")]
+                let guarded = speaker_gate.as_ref().map(|(_, pcm, _)| pcm.clone() as Arc<dyn LegacyAudioConsumer>);
+                #[cfg(not(target_os = "macos"))]
+                let guarded: Option<Arc<dyn LegacyAudioConsumer>> = None;
                 let consumer: Arc<dyn LegacyAudioConsumer> =
-                    Arc::new(AudioConsumerBridge { inner: consumer });
+                    guarded.unwrap_or_else(|| Arc::new(AudioConsumerBridge { inner: consumer }));
                 let archives = crate::recorder::ArchiveTargets {
                     processed: archive_path.clone(),
                     raw: (recording_plan.archive_raw && archive_path.is_some())
@@ -4200,6 +4242,8 @@ impl AudioRecorder for TauriAudioRecorder {
                     }
                 }
                 let recording = Box::new(TauriActiveRecording {
+                    #[cfg(target_os = "macos")]
+                    speaker_gate,
                     reference_lease,
                     recorder: Some(recorder),
                     warm_capture: None,

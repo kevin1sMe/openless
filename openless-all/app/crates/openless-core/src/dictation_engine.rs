@@ -106,6 +106,7 @@ type RecordingStop = Shared<BoxFuture<'static, Result<(), BackendError>>>;
 struct PipelineRecording {
     recording: Option<Box<dyn ActiveRecording>>,
     archive: Option<Arc<dyn RecordingArchive>>,
+    stop_failure_is_terminal: bool,
     stopped: Option<RecordingStop>,
 }
 
@@ -113,6 +114,7 @@ impl PipelineRecording {
     fn new(recording: Box<dyn ActiveRecording>) -> Self {
         Self {
             archive: recording.archive(),
+            stop_failure_is_terminal: recording.stop_failure_is_terminal(),
             recording: Some(recording),
             stopped: None,
         }
@@ -948,7 +950,13 @@ impl PipelineDictationEngine {
             })?;
 
             let archive = recording.archive();
+            let stop_failure_is_terminal = recording.stop_failure_is_terminal;
             if let Err(error) = recording.stop().await {
+                if stop_failure_is_terminal {
+                    let _ = cancel_transcription_once(&session, transcription).await;
+                    remove_session(&sessions, session_id, &session);
+                    return Err(error.into());
+                }
                 // 录音设备中途掉线（蓝牙麦欠载/节点被挂起时报 "Device disconnected"）
                 // 不应丢掉已经流进 ASR 的内容：这里降级为警告继续转写，
                 // 由后续「未收到有效音频」守卫决定是否真的没有可识别内容。
@@ -3880,6 +3888,39 @@ mod tests {
             assert_eq!(fixture.transcription_starts.load(Ordering::SeqCst), 1);
             assert_eq!(*fixture.pcm.lock().unwrap(), [1, 0, 2, 0].repeat(800));
         }
+    }
+
+    #[tokio::test]
+    async fn protected_stop_error_never_starts_asr_or_polish() {
+        struct Rejected;
+        impl ActiveRecording for Rejected {
+            fn stop_failure_is_terminal(&self) -> bool { true }
+            fn stop(self: Box<Self>) -> BoxFuture<'static, Result<(), BackendError>> {
+                Box::pin(async { Err(BackendError::new(
+                    BackendErrorCode::InvalidState, "speaker rejected",
+                )) })
+            }
+        }
+        struct ProtectedRecorder;
+        impl AudioRecorder for ProtectedRecorder {
+            fn start(
+                &self, _id: SessionId, _context: Arc<DictationContext>,
+                _consumer: Arc<dyn AudioConsumer>, _progress: Arc<dyn RecordingProgressSink>,
+            ) -> BoxFuture<'static, Result<Box<dyn ActiveRecording>, BackendError>> {
+                Box::pin(async { Ok(Box::new(Rejected) as Box<dyn ActiveRecording>) })
+            }
+        }
+        let mut fixture = fixture_engine(false, Ok(crate::ports::PolishOutput::text("unused")), None, None);
+        fixture.engine.recorder = Arc::new(ProtectedRecorder);
+        let mut context = (*raw_dictation_context()).clone();
+        context.recording.transcribe_after_stop = true;
+        let id = SessionId::new();
+        fixture.engine.start(id, Arc::new(context), fixture.progress.clone()).await.unwrap();
+        let err = fixture.engine.finish(id, fixture.progress.clone()).await.unwrap_err();
+        assert!(format!("{err:?}").contains("speaker rejected"));
+        assert_eq!(fixture.transcription_starts.load(Ordering::SeqCst), 0);
+        assert_eq!(fixture.polish_calls.load(Ordering::SeqCst), 0);
+        assert!(fixture.pcm.lock().unwrap().is_empty());
     }
 
     #[tokio::test]

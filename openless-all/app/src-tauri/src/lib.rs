@@ -40,6 +40,8 @@ mod commands;
 mod coordinator;
 mod coordinator_state;
 mod core_adapters;
+#[cfg(target_os = "macos")]
+mod speaker_gate;
 mod correction;
 mod desktop_resources;
 #[cfg(target_os = "macos")]
@@ -246,6 +248,14 @@ macro_rules! app_invoke_handler_desktop {
     () => {
         tauri::generate_handler![
             commands::get_startup_snapshot,
+            #[cfg(target_os = "macos")]
+            speaker_gate::speaker_gate_status,
+            #[cfg(target_os = "macos")]
+            speaker_gate::speaker_gate_configure,
+            #[cfg(target_os = "macos")]
+            speaker_gate::speaker_gate_record_profile,
+            #[cfg(target_os = "macos")]
+            speaker_gate::speaker_gate_delete,
             #[cfg(target_os = "macos")]
             main_window_frame_ready,
             get_capsule_auxiliary_snapshot,

@@ -789,6 +789,9 @@ pub trait ActiveRecording: Send {
         None
     }
 
+    /// A protected capture must not continue to ASR if verification on stop fails.
+    fn stop_failure_is_terminal(&self) -> bool { false }
+
     fn stop(self: Box<Self>) -> BoxFuture<'static, Result<(), BackendError>>;
 }
 

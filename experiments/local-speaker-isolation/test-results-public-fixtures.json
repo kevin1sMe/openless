@@ -1,0 +1,667 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "threshold": 0.5,
+  "cases": [
+    {
+      "test": "target_same_as_enrollment",
+      "exit": 0,
+      "wall_ms": 5835,
+      "cpu_ms": 5815,
+      "mean_cpu_pct_one_core": 99.7,
+      "max_child_rss_so_far_kib": 220932,
+      "pipeline": {
+        "input_ms": 4315,
+        "isolated_ms": 4315,
+        "accepted_ms": 4315,
+        "model_setup_ms": 2425,
+        "isolation_ms": 3132,
+        "verify_ms": 82,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": 0.84278077,
+            "accepted": true
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 1250,
+            "score": 0.7580181,
+            "accepted": true
+          },
+          {
+            "start_ms": 2500,
+            "duration_ms": 1250,
+            "score": 0.8775298,
+            "accepted": true
+          },
+          {
+            "start_ms": 3750,
+            "duration_ms": 565,
+            "score": 0.51289093,
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "test": "non_target_only",
+      "exit": 3,
+      "wall_ms": 5398,
+      "cpu_ms": 5386,
+      "mean_cpu_pct_one_core": 99.8,
+      "max_child_rss_so_far_kib": 221176,
+      "pipeline": {
+        "input_ms": 4001,
+        "isolated_ms": 4001,
+        "accepted_ms": 0,
+        "model_setup_ms": 2481,
+        "isolation_ms": 2817,
+        "verify_ms": 42,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": 0.13373654,
+            "accepted": false
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 1250,
+            "score": 0.11787219,
+            "accepted": false
+          },
+          {
+            "start_ms": 2500,
+            "duration_ms": 1501,
+            "score": null,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    {
+      "test": "two_talkers_equal_gain",
+      "exit": 0,
+      "wall_ms": 5175,
+      "cpu_ms": 5161,
+      "mean_cpu_pct_one_core": 99.7,
+      "max_child_rss_so_far_kib": 221176,
+      "pipeline": {
+        "input_ms": 4315,
+        "isolated_ms": 4315,
+        "accepted_ms": 4315,
+        "model_setup_ms": 2037,
+        "isolation_ms": 2988,
+        "verify_ms": 78,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": 0.62643427,
+            "accepted": true
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 1250,
+            "score": 0.68169266,
+            "accepted": true
+          },
+          {
+            "start_ms": 2500,
+            "duration_ms": 1250,
+            "score": 0.82661337,
+            "accepted": true
+          },
+          {
+            "start_ms": 3750,
+            "duration_ms": 565,
+            "score": 0.5509107,
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "test": "two_talkers_interferer_plus_12_db_gain",
+      "exit": 0,
+      "wall_ms": 5258,
+      "cpu_ms": 5248,
+      "mean_cpu_pct_one_core": 99.8,
+      "max_child_rss_so_far_kib": 221960,
+      "pipeline": {
+        "input_ms": 4315,
+        "isolated_ms": 4315,
+        "accepted_ms": 1250,
+        "model_setup_ms": 2114,
+        "isolation_ms": 3006,
+        "verify_ms": 76,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": 0.21307664,
+            "accepted": false
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 1250,
+            "score": 0.41946706,
+            "accepted": false
+          },
+          {
+            "start_ms": 2500,
+            "duration_ms": 1250,
+            "score": 0.578019,
+            "accepted": true
+          },
+          {
+            "start_ms": 3750,
+            "duration_ms": 565,
+            "score": 0.38062403,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    {
+      "test": "target_weaker_plus_generated_noise",
+      "exit": 0,
+      "wall_ms": 5216,
+      "cpu_ms": 5203,
+      "mean_cpu_pct_one_core": 99.7,
+      "max_child_rss_so_far_kib": 221960,
+      "pipeline": {
+        "input_ms": 4315,
+        "isolated_ms": 4315,
+        "accepted_ms": 2500,
+        "model_setup_ms": 1848,
+        "isolation_ms": 3198,
+        "verify_ms": 96,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": 0.62624985,
+            "accepted": true
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 1250,
+            "score": 0.47801897,
+            "accepted": false
+          },
+          {
+            "start_ms": 2500,
+            "duration_ms": 1250,
+            "score": 0.7816848,
+            "accepted": true
+          },
+          {
+            "start_ms": 3750,
+            "duration_ms": 565,
+            "score": 0.39925945,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    {
+      "test": "target_short_0p8s",
+      "exit": 0,
+      "wall_ms": 3062,
+      "cpu_ms": 3056,
+      "mean_cpu_pct_one_core": 99.8,
+      "max_child_rss_so_far_kib": 221960,
+      "pipeline": {
+        "input_ms": 800,
+        "isolated_ms": 800,
+        "accepted_ms": 800,
+        "model_setup_ms": 2348,
+        "isolation_ms": 642,
+        "verify_ms": 16,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 800,
+            "score": 0.7505083,
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "test": "target_too_short_0p2s",
+      "exit": 3,
+      "wall_ms": 2334,
+      "cpu_ms": 2327,
+      "mean_cpu_pct_one_core": 99.7,
+      "max_child_rss_so_far_kib": 221960,
+      "pipeline": {
+        "input_ms": 200,
+        "isolated_ms": 200,
+        "accepted_ms": 0,
+        "model_setup_ms": 2079,
+        "isolation_ms": 206,
+        "verify_ms": 0,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 200,
+            "score": null,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    {
+      "test": "public_chinese_mixture",
+      "exit": 0,
+      "wall_ms": 26131,
+      "cpu_ms": 26071,
+      "mean_cpu_pct_one_core": 99.8,
+      "max_child_rss_so_far_kib": 225312,
+      "pipeline": {
+        "input_ms": 32466,
+        "isolated_ms": 32466,
+        "accepted_ms": 17466,
+        "model_setup_ms": 2314,
+        "isolation_ms": 23147,
+        "verify_ms": 557,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": 0.4934848,
+            "accepted": false
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 1250,
+            "score": 0.48190096,
+            "accepted": false
+          },
+          {
+            "start_ms": 2500,
+            "duration_ms": 1250,
+            "score": 0.52740246,
+            "accepted": true
+          },
+          {
+            "start_ms": 3750,
+            "duration_ms": 1250,
+            "score": 0.4701171,
+            "accepted": false
+          },
+          {
+            "start_ms": 5000,
+            "duration_ms": 1250,
+            "score": 0.54308957,
+            "accepted": true
+          },
+          {
+            "start_ms": 6250,
+            "duration_ms": 1250,
+            "score": 0.52877045,
+            "accepted": true
+          },
+          {
+            "start_ms": 7500,
+            "duration_ms": 1250,
+            "score": 0.5037496,
+            "accepted": true
+          },
+          {
+            "start_ms": 8750,
+            "duration_ms": 1250,
+            "score": 0.55595154,
+            "accepted": true
+          },
+          {
+            "start_ms": 10000,
+            "duration_ms": 1250,
+            "score": 0.5660221,
+            "accepted": true
+          },
+          {
+            "start_ms": 11250,
+            "duration_ms": 1250,
+            "score": 0.40373343,
+            "accepted": false
+          },
+          {
+            "start_ms": 12500,
+            "duration_ms": 1250,
+            "score": 0.68178207,
+            "accepted": true
+          },
+          {
+            "start_ms": 13750,
+            "duration_ms": 1250,
+            "score": 0.5139705,
+            "accepted": true
+          },
+          {
+            "start_ms": 15000,
+            "duration_ms": 1250,
+            "score": 0.53330904,
+            "accepted": true
+          },
+          {
+            "start_ms": 16250,
+            "duration_ms": 1250,
+            "score": 0.39144337,
+            "accepted": false
+          },
+          {
+            "start_ms": 17500,
+            "duration_ms": 1250,
+            "score": 0.55250674,
+            "accepted": true
+          },
+          {
+            "start_ms": 18750,
+            "duration_ms": 1250,
+            "score": 0.4732762,
+            "accepted": false
+          },
+          {
+            "start_ms": 20000,
+            "duration_ms": 1250,
+            "score": 0.45782897,
+            "accepted": false
+          },
+          {
+            "start_ms": 21250,
+            "duration_ms": 1250,
+            "score": 0.60300356,
+            "accepted": true
+          },
+          {
+            "start_ms": 22500,
+            "duration_ms": 1250,
+            "score": 0.5106902,
+            "accepted": true
+          },
+          {
+            "start_ms": 23750,
+            "duration_ms": 1250,
+            "score": 0.30150414,
+            "accepted": false
+          },
+          {
+            "start_ms": 25000,
+            "duration_ms": 1250,
+            "score": 0.440453,
+            "accepted": false
+          },
+          {
+            "start_ms": 26250,
+            "duration_ms": 1250,
+            "score": 0.21020944,
+            "accepted": false
+          },
+          {
+            "start_ms": 27500,
+            "duration_ms": 1250,
+            "score": 0.49807674,
+            "accepted": false
+          },
+          {
+            "start_ms": 28750,
+            "duration_ms": 1250,
+            "score": 0.4132977,
+            "accepted": false
+          },
+          {
+            "start_ms": 30000,
+            "duration_ms": 1250,
+            "score": 0.61418843,
+            "accepted": true
+          },
+          {
+            "start_ms": 31250,
+            "duration_ms": 1216,
+            "score": 0.54659206,
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "test": "synthetic_24s_loop",
+      "exit": 0,
+      "wall_ms": 19813,
+      "cpu_ms": 19763,
+      "mean_cpu_pct_one_core": 99.8,
+      "max_child_rss_so_far_kib": 225312,
+      "pipeline": {
+        "input_ms": 24000,
+        "isolated_ms": 24000,
+        "accepted_ms": 24000,
+        "model_setup_ms": 2266,
+        "isolation_ms": 16891,
+        "verify_ms": 437,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": 0.84278077,
+            "accepted": true
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 1250,
+            "score": 0.7580181,
+            "accepted": true
+          },
+          {
+            "start_ms": 2500,
+            "duration_ms": 1250,
+            "score": 0.8775298,
+            "accepted": true
+          },
+          {
+            "start_ms": 3750,
+            "duration_ms": 1250,
+            "score": 0.7538963,
+            "accepted": true
+          },
+          {
+            "start_ms": 5000,
+            "duration_ms": 1250,
+            "score": 0.8595848,
+            "accepted": true
+          },
+          {
+            "start_ms": 6250,
+            "duration_ms": 1250,
+            "score": 0.8042247,
+            "accepted": true
+          },
+          {
+            "start_ms": 7500,
+            "duration_ms": 1250,
+            "score": 0.8443117,
+            "accepted": true
+          },
+          {
+            "start_ms": 8750,
+            "duration_ms": 1250,
+            "score": 0.72895145,
+            "accepted": true
+          },
+          {
+            "start_ms": 10000,
+            "duration_ms": 1250,
+            "score": 0.8375045,
+            "accepted": true
+          },
+          {
+            "start_ms": 11250,
+            "duration_ms": 1250,
+            "score": 0.81308234,
+            "accepted": true
+          },
+          {
+            "start_ms": 12500,
+            "duration_ms": 1250,
+            "score": 0.8353787,
+            "accepted": true
+          },
+          {
+            "start_ms": 13750,
+            "duration_ms": 1250,
+            "score": 0.81740874,
+            "accepted": true
+          },
+          {
+            "start_ms": 15000,
+            "duration_ms": 1250,
+            "score": 0.6945913,
+            "accepted": true
+          },
+          {
+            "start_ms": 16250,
+            "duration_ms": 1250,
+            "score": 0.86586374,
+            "accepted": true
+          },
+          {
+            "start_ms": 17500,
+            "duration_ms": 1250,
+            "score": 0.81279236,
+            "accepted": true
+          },
+          {
+            "start_ms": 18750,
+            "duration_ms": 1250,
+            "score": 0.86809784,
+            "accepted": true
+          },
+          {
+            "start_ms": 20000,
+            "duration_ms": 1250,
+            "score": 0.7470621,
+            "accepted": true
+          },
+          {
+            "start_ms": 21250,
+            "duration_ms": 1250,
+            "score": 0.87562704,
+            "accepted": true
+          },
+          {
+            "start_ms": 22500,
+            "duration_ms": 1500,
+            "score": 0.8413578,
+            "accepted": true
+          }
+        ]
+      }
+    },
+    {
+      "test": "silence",
+      "exit": 3,
+      "wall_ms": 3754,
+      "cpu_ms": 3743,
+      "mean_cpu_pct_one_core": 99.7,
+      "max_child_rss_so_far_kib": 225312,
+      "pipeline": {
+        "input_ms": 2000,
+        "isolated_ms": 2000,
+        "accepted_ms": 0,
+        "model_setup_ms": 2290,
+        "isolation_ms": 1411,
+        "verify_ms": 0,
+        "threshold": 0.5,
+        "segments": [
+          {
+            "start_ms": 0,
+            "duration_ms": 1250,
+            "score": null,
+            "accepted": false
+          },
+          {
+            "start_ms": 1250,
+            "duration_ms": 750,
+            "score": null,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    {
+      "test": "pipe_target",
+      "exit": 0,
+      "pcm_out_bytes": 138104,
+      "wall_ms": 5469,
+      "cpu_ms": 5451,
+      "mean_cpu_pct_one_core": 99.7,
+      "max_child_rss_so_far_kib": 225312
+    },
+    {
+      "test": "pipe_non_target",
+      "exit": 3,
+      "pcm_out_bytes": 0,
+      "wall_ms": 5095,
+      "cpu_ms": 5084,
+      "mean_cpu_pct_one_core": 99.8,
+      "max_child_rss_so_far_kib": 225312
+    },
+    {
+      "test": "pipe_corrupt_model",
+      "exit": 2,
+      "pcm_out_bytes": 0,
+      "wall_ms": 12,
+      "cpu_ms": 10,
+      "mean_cpu_pct_one_core": 85.9,
+      "max_child_rss_so_far_kib": 225312
+    },
+    {
+      "test": "pipe_malformed_profile",
+      "exit": 2,
+      "pcm_out_bytes": 0,
+      "wall_ms": 4,
+      "cpu_ms": 4,
+      "mean_cpu_pct_one_core": 92.8,
+      "max_child_rss_so_far_kib": 225312
+    },
+    {
+      "test": "pipe_missing_models",
+      "exit": 2,
+      "pcm_out_bytes": 0,
+      "wall_ms": 9,
+      "cpu_ms": 8,
+      "mean_cpu_pct_one_core": 93.4,
+      "max_child_rss_so_far_kib": 225312
+    },
+    {
+      "test": "pipe_truncated_input",
+      "exit": 2,
+      "pcm_out_bytes": 0,
+      "wall_ms": 11,
+      "cpu_ms": 10,
+      "mean_cpu_pct_one_core": 98.2,
+      "max_child_rss_so_far_kib": 225312
+    },
+    {
+      "test": "pipe_invalid_threshold",
+      "exit": 2,
+      "pcm_out_bytes": 0,
+      "wall_ms": 12,
+      "cpu_ms": 11,
+      "mean_cpu_pct_one_core": 93.5,
+      "max_child_rss_so_far_kib": 225312
+    }
+  ]
+}
